@@ -1,0 +1,748 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campaign Brief</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #210045 0%, #FA1ABB 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 60px auto;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    }
+    .header-row,
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .logo img {
+      max-width: 180px;
+    }
+    .countdown {
+      font-size: 14px;
+      color: #5D00C7;
+      font-weight: 600;
+    }
+    h1.title {
+      font-size: 28px;
+      color: #7E00E5;
+      font-weight: 600;
+      margin: 0;
+    }
+    .fullwidth-box {
+      width: 100%;
+      background: #F3EFFF;
+      padding: 24px;
+      border-radius: 12px;
+      border-left: 6px solid #7E00E5;
+      margin-bottom: 40px;
+      box-sizing: border-box;
+    }
+    .row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .box {
+      width: 50%;
+      background: #FAF8FF;
+      padding: 24px;
+      border-radius: 12px;
+      border-left: 6px solid #FA1ABB;
+      box-sizing: border-box;
+    }
+    h2 {
+      color: #5D00C7;
+      font-size: 18px;
+    }
+    .button {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #6CEEFA 0%, #6CEEFA 100%);
+      color: #210045;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .inline-button {
+      font-size: 14px;
+      padding: 10px 20px;
+      white-space: nowrap;
+    }
+    .button-row {
+      display: flex;
+      justify-content: center;
+      margin: 60px 0 20px;
+      gap: 20px;
+    }
+    .footer-link {
+      text-align: right;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+    .footer-link a {
+      color: #777;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    #date-picker,
+    #link-picker {
+      margin-bottom: 10px;
+      font-size: 14px;
+      display: block;
+    }
+    @media (max-width: 768px) {
+      .row {
+        flex-direction: column;
+      }
+      .box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="pdf-content">
+    <!-- Zde začíná obsah tvé kampaně -->
+    <div class="header-row">
+      <div class="logo">
+        <img src="https://i.imgur.com/mUqFAv7.png" alt="Fintokei Logo" />
+      </div>
+      <div>
+        <label id="date-picker">🗓️ Datum spuštění:
+          <input type="datetime-local" id="start-date" value="2025-06-10T00:00" />
+        </label>
+        <label id="link-picker">🔗 Cílový odkaz:
+          <input type="url" id="target-link" value="https://wkf.ms/4mLJsdx" />
+        </label>
+        <div class="countdown">
+          ⏳ Do spuštění kampaně zbývá: <span id="countdown"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="title-row">
+      <h1 class="title" contenteditable="true" data-section="titulek">📢 Campaign Brief: Druhá šance zdarma</h1>
+      <a href="https://wkf.ms/4mLJsdx" class="button inline-button" id="top-cta">JDU DO TOHO</a>
+    </div>
+
+    <div class="fullwidth-box" contenteditable="true" data-section="shrnuti">
+      <h2>📣 Shrnutí kampaně</h2>
+      <p>Kampaň „Druhá šance zdarma“ umožňuje klientům StartTrader získat druhý pokus bez další platby...</p>
+    </div>
+
+    <div class="row">
+      <div class="box" contenteditable="true" data-section="cil">
+        <h2>🎯 Cíl kampaně</h2>
+        <p>Podpořit prodeje StartTrader účtů...</p>
+      </div>
+      <div class="box" contenteditable="true" data-section="termin">
+        <h2>📅 Termín</h2>
+        <p>Akce platí pro účty zakoupené od <strong>10. 6. 2025</strong> do <strong>30. 6. 2025</strong>.</p>
+      </div>
+    </div>
+    
+<div class="row">
+   <div class="box" contenteditable="true" data-section="narok">
+  <h2>✅ Kdo má nárok</h2>
+  <p>Všichni klienti s účty StartTrader, kteří během kampaně splní podmínky.</p>
+</div>
+
+<div class="box" contenteditable="true" data-section="materialy">
+  <h2>📦 Co sdílet</h2>
+  <p>PDF leták a bannery připravené ke sdílení na sociálních sítích.</p>
+</div>
+  </div>
+
+    <div class="fullwidth-box" contenteditable="true" id="remuneration-box" data-section="odmenovani">
+      <h2>💸 Odměňování (Remuneration)</h2>
+      <form>
+        <label><input type="checkbox" name="remuneration" value="affil"> Affil provize</label><br>
+        <label><input type="checkbox" name="remuneration" value="flat"> Paušální poplatek</label><br>
+        <label><input type="checkbox" name="remuneration" value="giveaway"> Giveaways</label>
+      </form>
+      <p>Tato kampaň je zaměřena na prodej. Klienti použijí tvůj kód, a ty získáš provizi. Více prodejů = vyšší provize.</p>
+      <h3>Doporučené texty:</h3>
+      <ul>
+        <li>„StartTrader Second Chance je nejlepší možnost pro vstup do prop tradingu.“</li>
+        <li>„Bezrizikové testování. S námi máš druhou šanci jistou.“</li>
+        <li>„Chyby jsou součástí cesty. S námi máš druhý pokus zdarma.“</li>
+        <li>„Nevyšlo to napoprvé? Nevadí. Dostáváš další pokus zdarma.“</li>
+        <li>„Prop trading bez strachu z neúspěchu – druhá šance je na nás.“</li>
+      </ul>
+    </div>
+
+    <div class="button-row" id="bottom-buttons">
+      <a href="https://wkf.ms/4mLJsdx" class="button" id="bottom-cta">JDU DO TOHO</a>
+      <button onclick="saveHTML()" class="button" id="btn-save">💾 Save as HTML</button>
+      <button onclick="saveEditableHTML()" class="button" id="btn-save-editable">📝 Save to edit</button>
+    </div>
+
+  <!-- AI Chat bublina -->
+  <div id="ai-chat" style="position:fixed;bottom:20px;right:20px;width:320px;max-height:500px;z-index:9999;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.3);background:white;font-family:sans-serif;display:flex;flex-direction:column">
+    <div style="background:#5D00C7;color:white;padding:12px;border-top-left-radius:12px;border-top-right-radius:12px;display:flex;justify-content:space-between;align-items:center">
+      <span>🤖 AI Asistent</span>
+      <button onclick="toggleChatSize()" style="background:none;border:none;color:white;font-size:16px;cursor:pointer;">⤢</button>
+    </div>
+    <div id="chat-log" style="flex:1;overflow-y:auto;padding:12px;font-size:14px">
+      <div style="margin-bottom:10px;">
+        <button onclick="startBrief()" style="margin-right:8px;padding:6px 12px;">📝 Chci tvořit brief</button>
+        <button onclick="startTranslation()" style="padding:6px 12px;">🌍 Chci přeložit brief</button>
+      </div>
+    </div>
+    <form id="chat-form" style="display:flex;border-top:1px solid #ddd">
+      <input id="chat-input" type="text" placeholder="Zeptej se na cokoliv…" style="flex:1;padding:10px;border:none;font-size:14px" required />
+      <button style="padding:0 14px;background:#FA1ABB;border:none;color:white;cursor:pointer">➤</button>
+    </form>
+  </div>
+</body>
+</html>
+
+<script>
+const countdownEl = document.getElementById("countdown");
+const dateInput = document.getElementById("start-date");
+const linkInput = document.getElementById("target-link");
+const topCTA = document.getElementById("top-cta");
+const bottomCTA = document.getElementById("bottom-cta");
+let startDate = new Date(dateInput.value).getTime();
+
+function saveEditableHTML() {
+  // 🧪 Vytvoř kopii aktuálního DOM
+  const clone = document.documentElement.cloneNode(true);
+
+  // ❌ Odstraň AI chat z klonu (ale ne z reálné stránky)
+  clone.querySelector("#ai-chat")?.remove();
+
+  // ✅ Vygeneruj HTML ze zkopírovaného DOMu
+  const html = "<!DOCTYPE html>\n" + clone.outerHTML;
+  const blob = new Blob([html], { type: "text/html" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "campaign-brief-editable.html";
+  a.click();
+}
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const dist = startDate - now;
+  if (dist < 0) {
+    countdownEl.innerText = "Campaign already run!";
+    return;
+  }
+  const days = Math.floor(dist / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((dist / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((dist / (1000 * 60)) % 60);
+  const secs = Math.floor((dist / 1000) % 60);
+  countdownEl.innerText = `${days} d, ${hours} h, ${mins} min, ${secs} s`;
+}
+
+dateInput.addEventListener("change", () => {
+  startDate = new Date(dateInput.value).getTime();
+});
+
+linkInput.addEventListener("input", () => {
+  topCTA.href = linkInput.value;
+  bottomCTA.href = linkInput.value;
+});
+
+function saveHTML() {
+  // Odstranit možnost editace
+  document.querySelectorAll('[contenteditable="true"]').forEach(el => el.removeAttribute("contenteditable"));
+
+  // Uložit stav checkboxů a zamknout je
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    if (cb.checked) {
+      cb.setAttribute("checked", "true");
+    } else {
+      cb.removeAttribute("checked");
+    }
+    cb.setAttribute("disabled", "true");
+  });
+
+  // Odstranit AI chat a zbytečnosti
+  document.getElementById("ai-chat")?.remove();
+  document.querySelectorAll("script").forEach(s => {
+    if (s.textContent.includes("chatMessages")) s.remove();
+  });
+  document.getElementById("date-picker")?.remove();
+  document.getElementById("link-picker")?.remove();
+  document.getElementById("btn-save")?.remove();
+  document.getElementById("btn-save-editable")?.remove();
+
+  // Fixace odkazů
+  const fixedDate = startDate;
+  const fixedLink = linkInput.value;
+  document.getElementById("top-cta").href = fixedLink;
+  document.getElementById("bottom-cta").href = fixedLink;
+
+  // Vložit skript pro odpočet
+  const script = document.createElement("script");
+  script.textContent = `
+const countdownEl = document.getElementById("countdown");
+const startDate = ${fixedDate};
+function updateCountdown() {
+  const now = new Date().getTime();
+  const dist = startDate - now;
+  if (dist < 0) {
+    countdownEl.innerText = "Kampaň právě začala!";
+    return;
+  }
+  const days = Math.floor(dist / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((dist / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((dist / (1000 * 60)) % 60);
+  const secs = Math.floor((dist / 1000) % 60);
+  countdownEl.innerText = \`\${days} dní, \${hours} hod, \${mins} min, \${secs} s\`;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+`;
+  document.body.appendChild(script);
+
+  // Uložit HTML
+  const blob = new Blob([document.documentElement.outerHTML], { type: "text/html" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "campaign-brief.html";
+  a.click();
+}
+
+function downloadPDF() {
+  const element = document.getElementById("pdf-content");
+  html2canvas(element, { scale: 3, useCORS: true, backgroundColor: null }).then(canvas => {
+    const img = canvas.toDataURL("image/jpeg", 1.0);
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'px', format: [canvas.width, canvas.height] });
+    pdf.addImage(img, 'JPEG', 0, 0, canvas.width, canvas.height);
+    pdf.save("campaign-brief.pdf");
+  });
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Chatbot
+let chatMessages = [{ role: 'system', content: 'Jsi AI asistent pro tvorbu marketingového briefu.' }];
+let pendingSection = null;
+let pendingText = "";
+
+const form = document.getElementById("chat-form");
+const input = document.getElementById("chat-input");
+const log = document.getElementById("chat-log");
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  const userDiv = document.createElement("div");
+  userDiv.textContent = `🧑‍💼 ${msg}`;
+  userDiv.style.marginBottom = "8px";
+  log.appendChild(userDiv);
+  log.scrollTop = log.scrollHeight;
+
+  chatMessages.push({ role: 'user', content: msg });
+
+  if (pendingSection && msg.toLowerCase().includes("ano")) {
+    const target = document.querySelector(`[data-section="${pendingSection}"]`);
+    if (target) {
+      const h2 = target.querySelector("h2")?.outerHTML || "";
+      target.innerHTML = `${h2}<p>${pendingText}</p>`;
+      const confirm = document.createElement("div");
+      confirm.textContent = `✅ Vloženo do sekce "${pendingSection}"`;
+      confirm.style.marginBottom = "8px";
+      log.appendChild(confirm);
+    } else {
+      const fail = document.createElement("div");
+      fail.textContent = `❌ Sekce "${pendingSection}" nebyla nalezena.`;
+      fail.style.marginBottom = "8px";
+      log.appendChild(fail);
+    }
+
+    pendingSection = null;
+    pendingText = "";
+    input.value = "";
+    return;
+  }
+
+  input.value = "...";
+  input.disabled = true;
+
+  const res = await fetch('/.netlify/functions/ai', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ messages: chatMessages })
+  });
+
+let reply = '[Chyba při odpovědi]';
+try {
+  const resText = await res.text();
+  console.log("Serverová odpověď:", resText); // Pomůže s laděním
+  const json = JSON.parse(resText);
+  reply = json.response || '[Prázdná odpověď]';
+} catch (e) {
+  console.error("❌ Chyba při zpracování odpovědi:", e.message);
+}
+
+  const botDiv = document.createElement("div");
+  botDiv.textContent = `🤖 ${reply}`;
+  botDiv.style.marginBottom = "8px";
+  log.appendChild(botDiv);
+  log.scrollTop = log.scrollHeight;
+  chatMessages.push({ role: 'assistant', content: reply });
+
+  const match = reply.match(/^#([a-zA-Z0-9_-]+):\s*([\s\S]*)$/);
+  if (match) {
+    pendingSection = match[1].toLowerCase();
+    pendingText = match[2].trim();
+
+    const prompt = document.createElement("div");
+    prompt.innerHTML = `💡 Návrh pro sekci <strong>${pendingSection}</strong> připraven. Napiš <strong>ano</strong> pro vložení.`;
+    prompt.style.marginBottom = "8px";
+    log.appendChild(prompt);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  input.value = "";
+  input.disabled = false;
+  input.focus();
+});
+
+function startBrief() {
+  input.value = "Chci vytvořit nový brief.";
+  form.dispatchEvent(new Event("submit"));
+}
+
+async function startTranslation() {
+  const langs = prompt("Do jakých jazyků chceš přeložit? (např. en,de,es)")
+    ?.split(",")
+    .map(l => l.trim().toLowerCase())
+    .filter(l => l.length > 0);
+
+  if (!langs || !langs.length) return;
+
+ const progressBox = document.createElement("div");
+progressBox.id = "translate-progress";
+progressBox.style.position = "fixed";
+progressBox.style.top = "50%";
+progressBox.style.left = "50%";
+progressBox.style.transform = "translate(-50%, -50%)";
+progressBox.style.background = "#fff";
+progressBox.style.border = "2px solid #5D00C7";
+progressBox.style.borderRadius = "12px";
+progressBox.style.padding = "16px";
+progressBox.style.boxShadow = "0 4px 20px rgba(0,0,0,0.3)";
+progressBox.style.zIndex = "99999";
+progressBox.style.fontSize = "14px";
+progressBox.style.maxWidth = "400px";
+progressBox.style.maxHeight = "300px";
+
+progressBox.innerHTML = `
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <strong>🌍 Překlad briefu:</strong>
+    <button id="close-translate-progress" style="background:none;border:none;font-size:16px;cursor:pointer;">❌</button>
+  </div>
+  <div id="translate-log" style="max-height:200px;overflow-y:auto;font-size:14px;"></div>
+`;
+
+document.body.appendChild(progressBox);
+
+progressBox.querySelector("#close-translate-progress").addEventListener("click", () => {
+  progressBox.remove();
+});
+
+const updateProgress = (msg) => {
+  const log = document.getElementById("translate-log");
+  if (log) {
+    const line = document.createElement("div");
+    line.textContent = msg;
+    log.appendChild(line);
+    log.scrollTop = log.scrollHeight;
+  }
+};
+
+  const base = {
+    title: document.querySelector("h1.title")?.innerText || "",
+    topcta: document.getElementById("top-cta")?.innerText || "",
+    bottomcta: document.getElementById("bottom-cta")?.innerText || "",
+    save: "💾 Uložit jako HTML",
+    dateLabel: document.getElementById("date-picker")?.childNodes[0]?.nodeValue?.trim() || "",
+    linkLabel: document.getElementById("link-picker")?.childNodes[0]?.nodeValue?.trim() || "",
+    countdownLabel: document.querySelector(".countdown")?.innerText.split(":")[0]?.trim() || "",
+    checkboxes: Array.from(document.querySelectorAll("#remuneration-box form label")).map(label => label.textContent.trim()),
+    recommendationsTitle: document.querySelector("#remuneration-box h3")?.innerText || "",
+    recommendations: Array.from(document.querySelectorAll("#remuneration-box ul li")).map(li => li.innerText.trim())
+  };
+
+const allSections = Array.from(document.querySelectorAll("[data-section]"));
+
+// Prioritně zahrneme h1.title ručně, pokud tam není (kvůli jeho odlišné struktuře)
+const h1 = document.querySelector("h1.title[data-section]");
+if (h1 && !allSections.includes(h1)) {
+  allSections.unshift(h1);
+}
+
+const sections = allSections.map(el => {
+  const key = el.dataset.section;
+  const isH1 = el.tagName === "H1";
+  const title = el.querySelector("h2")?.innerText || el.innerText;
+  let text = "";
+
+  if (!isH1) {
+    const clone = el.cloneNode(true);
+    const cloneH2 = clone.querySelector("h2");
+    if (cloneH2) cloneH2.remove();
+    text = clone.innerHTML.trim();
+  }
+
+  return { key, title, text };
+});
+
+
+
+  for (const lang of langs) {
+    const translated = {};
+    updateProgress(`🌐 Překládám do jazyka: ${lang}`);
+    console.log(`🌐 Překládám do jazyka: ${lang}`);
+
+    // Překlad fixních textů
+    try {
+      updateProgress("📦 Překlad základních částí...");
+      const res = await fetch('/.netlify/functions/ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: [
+            { role: 'system', content: 'Přelož texty z briefu. Výstup vrať jako JSON.' },
+            { role: 'user', content: `Texty: ${JSON.stringify(base)}. Přelož do: ${lang}` }
+          ]
+        })
+      });
+      const json = await res.json();
+      Object.assign(translated, json.response?.[lang] || json.response);
+    } catch (err) {
+      console.error("❌ Chyba při překladu fixních položek:", err);
+      updateProgress(`❌ Chyba při fixních textech (${lang})`);
+    }
+
+    // Překlad sekcí po částech
+for (const section of sections) {
+  try {
+    updateProgress(`🔠 Překlad sekce: ${section.key}`);
+    updateProgress(`📛 Překládám nadpis sekce: ${section.title}`);
+
+    let translatedTitle = section.title;
+    try {
+      const titleRes = await fetch('/.netlify/functions/ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: [
+            {
+              role: 'system',
+              content: `Přelož nadpis do jazyka: ${lang}, ale zachovej emoji (např. 📣, ✅, 💸), pokud jsou na začátku. Vrať pouze čistý text bez HTML nebo značek.`
+            },
+            {
+              role: 'user',
+              content: section.title
+            }
+          ]
+        })
+      });
+
+      const titleJson = await titleRes.json();
+      translatedTitle = titleJson.response?.[lang] || titleJson.response || section.title;
+    } catch (err) {
+      console.warn(`⚠️ Nepodařilo se přeložit titulek ${section.key}:`, err);
+    }
+
+    const maxChunkLength = 800;
+    const parts = [];
+    let html = section.text;
+    
+    while (html.length > 0) {
+      let chunk = html.slice(0, maxChunkLength);
+      const cut = chunk.lastIndexOf(" ");
+      chunk = chunk.slice(0, cut > 0 ? cut : chunk.length);
+      parts.push(chunk);
+      html = html.slice(chunk.length);
+    }
+
+    const translatedParts = [];
+
+    for (const [i, part] of parts.entries()) {
+      updateProgress(`🔸 Překládám část ${i + 1}/${parts.length} sekce ${section.key}`);
+
+      const res = await fetch('/.netlify/functions/ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: [
+            {
+              role: 'system',
+              content: `Jsi překladatelský asistent, který překládá HTML obsah do zadaného jazyka.
+
+POKYNY:
+- Přelož pouze text uvnitř HTML tagů, tagy musí zůstat zachované.
+- Zachovej tone of voice jako v marketingovém briefu – text může být svižnější, přesvědčivý, přirozený.
+- NEVKLÁDEJ žádné značky jako \`\`\` nebo komentáře, žádné meta informace.
+- NEPŘIDÁVEJ žádné nové atributy nebo třídy, pokud nejsou ve vstupu.
+- NEVYSVĚTLUJ nic, nekomentuj, nepiš nic navíc.
+
+CÍL:
+Vrátit POUZE čistý přeložený HTML obsah, připravený ke vložení do DOMu.`
+            },
+            {
+              role: 'user',
+              content: `Jazyk: ${lang}\nText:\n${part}`
+            }
+          ]
+        })
+      });
+
+      const json = await res.json();
+      translatedParts.push(json.response?.[lang] || json.response);
+    }
+
+translated[section.key] = {
+  title: translatedTitle,
+  text: translatedParts.join(" ")
+};
+
+  } catch (err) {
+    console.error(`❌ Chyba při sekci ${section.key}:`, err);
+    updateProgress(`❌ Chyba v sekci ${section.key}`);
+  }
+}
+
+
+    updateProgress("✅ Kompletní – připravuji náhled");
+
+    // Zobraz přeložený dokument
+    const docClone = document.documentElement.cloneNode(true);
+    const tempDoc = document.implementation.createHTMLDocument(`Brief (${lang})`);
+    tempDoc.documentElement.replaceWith(docClone);
+    const dom = tempDoc;
+    dom.getElementById("ai-chat")?.remove();
+    dom.getElementById("translate-progress")?.remove();
+
+   const h1 = dom.querySelector("h1.title");
+if (h1 && translated.title) {
+  const emojiMatch = h1.textContent.match(/^(\p{Emoji_Presentation}|\p{Extended_Pictographic})\s*/u);
+  const emoji = emojiMatch ? emojiMatch[0] : "";
+  const cleanTranslated = translated.title.replace(/^(\p{Emoji_Presentation}|\p{Extended_Pictographic})\s*/u, "").trim();
+  h1.textContent = `${emoji} ${cleanTranslated}`;
+}
+    if (translated.topcta) dom.getElementById("top-cta").innerText = translated.topcta;
+    if (translated.bottomcta) dom.getElementById("bottom-cta").innerText = translated.bottomcta;
+    if (translated.dateLabel) {
+      const label = dom.getElementById("date-picker");
+      if (label?.childNodes[0]) label.childNodes[0].nodeValue = translated.dateLabel + ": ";
+    }
+    if (translated.linkLabel) {
+      const label = dom.getElementById("link-picker");
+      if (label?.childNodes[0]) label.childNodes[0].nodeValue = translated.linkLabel + ": ";
+    }
+    if (translated.countdownLabel) {
+      const countdown = dom.querySelector(".countdown");
+      if (countdown && countdown.innerText.includes(":")) {
+        countdown.innerText = translated.countdownLabel + ": " + countdown.innerText.split(":")[1];
+      }
+    }
+
+Object.entries(translated).forEach(([key, value]) => {
+  // ⛔️ Přeskoč sekci 'titulek', protože ji přepisujeme výše
+  if (key === "titulek") return;
+
+  if (typeof value !== "object" || !value.title) return;
+  const el = dom.querySelector(`[data-section="${key}"]`);
+  if (!el) return;
+
+  const oldH2 = el.querySelector("h2");
+  if (oldH2) oldH2.remove();
+  el.innerHTML = `<h2>${value.title}</h2>${value.text}`;
+});
+
+
+    if (translated.checkboxes) {
+      const checkboxLabels = dom.querySelectorAll("#remuneration-box form label");
+      translated.checkboxes.forEach((labelText, index) => {
+        if (checkboxLabels[index]) {
+          const input = checkboxLabels[index].querySelector("input");
+          checkboxLabels[index].innerHTML = "";
+          checkboxLabels[index].appendChild(input);
+          checkboxLabels[index].append(" " + labelText);
+        }
+      });
+    }
+
+    if (translated.recommendationsTitle) {
+      const h3 = dom.querySelector("#remuneration-box h3");
+      if (h3) h3.innerText = translated.recommendationsTitle;
+    }
+
+    if (translated.recommendations) {
+      const recItems = dom.querySelectorAll("#remuneration-box ul li");
+      translated.recommendations.forEach((text, index) => {
+        if (recItems[index]) recItems[index].innerText = text;
+      });
+    }
+
+    updateProgress(`🌐 Otevřeno v novém okně (${lang})`);
+    const newWindow = window.open();
+    newWindow.document.open();
+    newWindow.document.write("<!DOCTYPE html>\n" + dom.documentElement.outerHTML);
+    newWindow.document.close();
+  }
+
+  updateProgress("✅ Překlad dokončen!");
+  setTimeout(() => document.getElementById("translate-progress")?.remove(), 6000);
+}
+function toggleChatSize() {
+  const chat = document.getElementById("ai-chat");
+  const isMax = chat.classList.toggle("maximized");
+
+  if (isMax) {
+    chat.style.top = "50%";
+    chat.style.left = "50%";
+    chat.style.bottom = "";
+    chat.style.right = "";
+    chat.style.transform = "translate(-50%, -50%)";
+    chat.style.width = "600px";
+    chat.style.height = "600px";
+    chat.style.maxHeight = "90vh";
+    chat.style.borderRadius = "12px";
+  } else {
+    chat.style.top = "";
+    chat.style.left = "";
+    chat.style.transform = "";
+    chat.style.right = "20px";
+    chat.style.bottom = "20px";
+    chat.style.width = "320px";
+    chat.style.height = "";
+    chat.style.maxHeight = "500px";
+    chat.style.borderRadius = "12px";
+  }
+}
+
+</script>
+</body>
+</html>
